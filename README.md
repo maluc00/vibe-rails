@@ -7,7 +7,7 @@
 ![Skills](https://img.shields.io/badge/Skills-11%20Modulares%20%2B%20Maestro-10B981?style=flat-square)
 ![Ciclo](https://img.shields.io/badge/Manutenção-Ciclo%2030%20dias-6366F1?style=flat-square)
 
-Este repositório é um **plugin nativo do Antigravity** pensado para criadores não-programadores (*vibe coders*). Ele substitui centenas de regras genéricas conflitantes por **1 maestro sempre ativo (`rules/AGENTS.md`)** e **11 skills cirúrgicas** carregadas apenas quando necessário — mantendo o contexto da IA leve, rápido e previsível.
+Este repositório é um **plugin nativo do Antigravity** pensado para criadores não-programadores (*vibe coders*). Ele reúne **1 maestro sempre ativo (`rules/AGENTS.md`)** e **11 skills cirúrgicas** carregadas apenas quando necessário — mantendo o contexto da IA leve, rápido e previsível.
 
 ---
 
@@ -128,20 +128,15 @@ Copie e adapte no chat do Antigravity:
 
 ---
 
-## Instalação e Backup
+## Instalação e Atualizações
 
-### Instalar em outro computador (Windows PowerShell)
+### Instalar no Antigravity (Windows PowerShell)
 
 ```powershell
 git clone https://github.com/maluc00/vibe-coding-elite.git "$env:USERPROFILE\.gemini\config\plugins\vibe-coding-elite"
 ```
 
 Depois, abra o Antigravity (ou atualize a lista de Plugins em **Customizations / Plugins**). O plugin já nasce ativado e o Maestro passa a valer automaticamente.
-
-### Backup das skills anteriores
-
-Neste ambiente, as 584 skills anteriores foram preservadas fora da pasta de carregamento automático em:
-`~/.gemini/skills_archive_2026-12-15/`
 
 ### Enviar atualizações futuras para o GitHub
 
