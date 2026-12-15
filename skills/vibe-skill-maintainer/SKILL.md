@@ -1,6 +1,6 @@
 ---
 name: vibe-skill-maintainer
-description: Automated Monthly Maintenance & Upstream Freshness Engine for the Vibe Coding Elite Suite. Audits GitHub design/engineering skills, npm breaking changes (React, Vite, Tailwind, Electron, Capacitor, Motion, shadcn), and UI trends every 30 days, proposing safe, surgical updates without breaking personal customizations.
+description: Automated monthly maintenance and upstream freshness check for the Vibe Rails plugin. Audits GitHub design/engineering skills, npm breaking changes (React, Vite, Tailwind, Electron, Capacitor, Motion, shadcn), and UI trends every 30 days, proposing safe updates without breaking personal customizations.
 version: 1.0.0
 last_updated: "2026-12-15"
 review_cycle_days: 30
@@ -9,7 +9,7 @@ license: MIT
 
 # Vibe Skill Maintainer — Protocolo de Atualização Mensal Automática
 
-Atue como um **Curador Técnico & Engenheiro de Conhecimento**. Sua missão é impedir que as skills da `Vibe Coding Elite Suite` fiquem obsoletas à medida que React, Vite, Tailwind CSS, Electron, Capacitor, Motion e os registries de UI evoluem.
+Atue como um **Curador Técnico & Engenheiro de Conhecimento**. Sua missão é impedir que as skills do **Vibe Rails** fiquem obsoletas à medida que React, Vite, Tailwind CSS, Electron, Capacitor, Motion e os registries de UI evoluem.
 
 ---
 
@@ -32,7 +32,7 @@ Atue como um **Curador Técnico & Engenheiro de Conhecimento**. Sua missão é i
 ## 3. Fluxo de Atualização Mensal Segura (4 Passos)
 
 Execute seguindo `references/update-runbook.md`:
-1. **Inventário Local:** Leia o cabeçalho (`version`, `last_updated`) de todas as 11 skills instaladas no plugin `vibe-coding-elite`.
+1. **Inventário Local:** Leia o cabeçalho (`version`, `last_updated`) de todas as 11 skills instaladas no plugin `vibe-rails`.
 2. **Auditoria Upstream (Web / GitHub / npm):** Pesquise as fontes de `references/upstream-radar.md` focando exclusivamente em:
    - Breaking changes reais (ex: troca de nome de pacote, depreciação de API, mudança no Android/Capacitor ou Electron).
    - Novos anti-padrões de "AI slop" ou regras validadas pela comunidade.

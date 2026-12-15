@@ -1,42 +1,52 @@
-# Vibe Coding Elite — Plugin Global para Antigravity
+# Vibe Rails
 
-> **Construa aplicativos reais em React, Vite, Tailwind CSS, TypeScript, Electron (Desktop) e Capacitor 7/8 (Android) sem código macarrônico, sem visual genérico de IA e sem remendos que quebram o app amanhã.**
+Guardrails práticos para programar apps reais com agentes de IA — sem visual genérico, sem código macarrônico e sem quebrar o que já funcionava ontem.
 
-![Stack](https://img.shields.io/badge/Stack-React%20%7C%20Vite%20%7C%20Tailwind%20%7C%20TS-0F172A?style=flat-square)
-![Targets](https://img.shields.io/badge/Plataformas-Web%20%7C%20Electron%20%7C%20Android%20(Capacitor)-0284C7?style=flat-square)
-![Skills](https://img.shields.io/badge/Skills-11%20Modulares%20%2B%20Maestro-10B981?style=flat-square)
-![Ciclo](https://img.shields.io/badge/Manutenção-Ciclo%2030%20dias-6366F1?style=flat-square)
+Feito como plugin para o **Google Antigravity** (com foco em **React, Vite, Tailwind CSS, TypeScript, Electron e Capacitor Android**), juntando **1 regra geral (`rules/AGENTS.md`)** e **11 skills carregadas só quando fazem sentido**.
 
-Este repositório é um **plugin nativo do Antigravity** pensado para criadores não-programadores (*vibe coders*). Ele reúne **1 maestro sempre ativo (`rules/AGENTS.md`)** e **11 skills cirúrgicas** carregadas apenas quando necessário — mantendo o contexto da IA leve, rápido e previsível.
+> **English summary:** **Vibe Rails** is an Antigravity plugin for building real apps with AI agents (`React + Vite + Tailwind + TypeScript + Electron + Capacitor`) without UI clichés or fragile spaghetti code. It pairs a lightweight always-on routing rule (`rules/AGENTS.md`) with 11 on-demand skills covering visual exploration (`#playground` -> frozen `DESIGN.md`), modular architecture (`250`-line file cap, strict TS, Git checkpoints), Electron/Android offline-first (`Dexie` + JSON backup), real verification gates, and a 30-day update check. *Main documentation below is in Portuguese.*
 
 ---
 
-## Como o Maestro Decide Cada Passo
+## Por que isso existe
 
-O arquivo [`rules/AGENTS.md`](./rules/AGENTS.md) funciona como o maestro do projeto: ele lê seu pedido, evita burocracia em ajustes pequenos e aciona a skill certa apenas na hora certa.
+Quem cria aplicativos conversando com IA costuma esbarrar sempre nos mesmos 4 problemas:
+
+1. A IA já sai escrevendo código antes de entender o que você realmente quer.
+2. As telas saem todas com a mesma cara padrão (e sem estados de vazio, erro ou carregamento).
+3. Depois de alguns pedidos, os arquivos ficam enormes e qualquer alteração nova quebra uma tela antiga.
+4. O agente diz *"pronto, corrigido!"* sem ter rodado nem o build para conferir.
+
+O **Vibe Rails** coloca trilhos simples para evitar esses problemas — mas sem travar quando você só quer um ajuste rápido de texto, cor ou espaçamento.
+
+---
+
+## Como o agente decide o que usar
+
+O arquivo [`rules/AGENTS.md`](./rules/AGENTS.md) lê o seu pedido e escolhe só o que precisa para aquela tarefa:
 
 ```mermaid
 flowchart TD
     U["Seu pedido no chat"] --> A{"Ajuste simples? (texto, cor, ícone, 1 arquivo)"}
-    A -- "Sim" --> AG["Modo Ágil: vai direto ao ponto"]
-    AG --> QA["qa-autopilot: tsc + build + prova"]
+    A -- "Sim" --> AG["Vai direto ao ponto (sem cerimônia)"]
+    AG --> QA["qa-autopilot: confere TypeScript e build"]
 
-    A -- "Não (novo app, feature ou bug)" --> B{"Ideia ainda aberta ou ambígua?"}
-    B -- "Sim" --> IM["interview-me: 1 pergunta por vez com palpite"]
-    B -- "Não" --> C{"Novo app, tela, redesign ou gráfico?"}
+    A -- "Não" --> B{"Ideia ainda aberta?"}
+    B -- "Sim" --> IM["interview-me: 1 pergunta por vez"]
+    B -- "Não" --> C{"Tela nova, redesign ou gráfico?"}
     IM --> C
 
-    C -- "Sim" --> UI["super-ui-designer: Playground 4-6 variações e DESIGN.md"]
-    C -- "Não" --> ARQ["vibe-architect-guardian: plano curto, checkpoint Git e teto 250 linhas"]
+    C -- "Sim" --> UI["super-ui-designer: Playground -> DESIGN.md"]
+    C -- "Não" --> ARQ["vibe-architect-guardian: plano, Git e módulos"]
     UI --> ARQ
 
-    ARQ --> D{"Mexe em código compartilhado, dados ou regra crítica?"}
+    ARQ --> D{"Mexe em código compartilhado ou regra crítica?"}
     D -- "Sim" --> CRIT["what-could-break / poka-yoke / tdd"]
-    D -- "Não" --> E{"Electron, Android ou banco offline?"}
+    D -- "Não" --> E{"Electron, Android ou modo offline?"}
     CRIT --> E
 
-    E -- "Sim" --> NAT["native-bridge-pro: src/lib/native.ts, Dexie e Backup JSON"]
-    E -- "Não" --> F{"Escala para SQL, nuvem ou API?"}
+    E -- "Sim" --> NAT["native-bridge-pro: native.ts + Dexie + backup"]
+    E -- "Não" --> F{"Vai usar banco SQL ou API externa?"}
     NAT --> F
 
     F -- "Sim" --> BACK["database-design / api-patterns"]
@@ -44,104 +54,90 @@ flowchart TD
     BACK --> QA
 ```
 
----
+### Quatro combinados que valem o tempo todo
 
-## Os 4 Pilares do Maestro
-
-1. **Comunicação Direta + Anti-Bajulação:** Explica decisões importantes em português simples (1–2 frases) e nunca concorda só para agradar — se uma ideia gerar risco de segurança, custo ou manutenção, a IA avisa antes e propõe o caminho seguro.
-2. **Regra de Agilidade:** Em ajustes pequenos (trocar texto, cor, espaçamento ou consertar 1 arquivo isolado), a IA **não** dispara entrevistas longas nem cerimônias pesadas (`interview-me`, `what-could-break` e `tdd` ficam desligados).
-3. **Contrato Visual Imutável (`DESIGN.md`):** Depois que você escolhe o visual no `#playground`, paleta, fontes e layout são congelados em `DESIGN.md` e `src/styles/tokens.css` — implementar lógica nunca desfigura o design aprovado.
-4. **Evidência Acima de Suposição:** A IA é proibida de dizer *"pronto!"* sem rodar `npx tsc --noEmit`, `npm run build` e validar visualmente (Desktop `1440×900` e Mobile `390×844`) quando aplicável.
+- **Fala clara e sincera:** O agente explica decisões em português simples e avisa quando uma ideia tem risco técnico, de segurança ou de manutenção (sem concordar só para agradar).
+- **Agilidade em ajustes pequenos:** Pedidos simples vão direto para o código; `interview-me`, `what-could-break` e `tdd` não disparam à toa.
+- **Visual congelado (`DESIGN.md`):** Depois que você aprova o layout no `#playground`, cores, fontes e estrutura ficam travados em `DESIGN.md` e `src/styles/tokens.css`.
+- **Sem "pronto" no chute:** Toda entrega passa por verificação real (`npx tsc --noEmit`, `npm run build` e checagem visual quando houver interface).
 
 ---
 
-## Mapa das 11 Skills
+## As 11 Skills
 
-> **Custo zero de ruído:** Todas as skills usam carregamento progressivo — apenas título e descrição ficam no índice; o conteúdo completo e os manuais em `references/` só são lidos quando a tarefa pede.
+Cada skill só entra no contexto da conversa quando o assunto aparece. Os detalhes longos ficam guardados nas subpastas `references/` e só são abertos se precisarem.
 
-### 1. Skills Núcleo (Usadas na maioria dos projetos)
+### Base do dia a dia (5 skills)
 
-| Skill | O que faz na prática | Quando entra em ação | Proteção / Diferencial |
-| :--- | :--- | :--- | :--- |
-| **[`super-ui-designer`](./skills/super-ui-designer/SKILL.md)** | Cria interfaces com identidade própria, 9 arquétipos visuais, 8 arquiteturas de layout, Motion 60fps e gráficos limpos. | Novo app, nova tela, redesign, gráficos ou animações. | Gera o **Playground Visual (`#playground`)** com 4–6 variações antes da lógica e cobre **11 estados reais de UI** (vazio, filtro vazio, loading, parcial, erro recuperável, offline, undo, etc.). |
-| **[`vibe-architect-guardian`](./skills/vibe-architect-guardian/SKILL.md)** | Planeja antes de codar, organiza por módulos (`features/`) e cria checkpoints de segurança no Git ("salvar jogo"). | Nova feature, planejamento, estado global ou refatoração. | Impõe teto de **250 linhas por arquivo**, separa UI pura (`*View.tsx`) de lógica (`use*.ts`) e bloqueia `any`, `@ts-ignore` e *over-engineering*. |
-| **[`native-bridge-pro`](./skills/native-bridge-pro/SKILL.md)** | Faz o mesmo app rodar com segurança no Electron (Windows/macOS/Linux) e Capacitor 7/8 (Android 14–16), mesmo sem internet. | Recursos nativos, banco local offline ou build `.exe`/`.apk`/`.aab`. | Centraliza tudo em `src/lib/native.ts`, usa **Dexie** + **Backup/Restore JSON com Zod**, respeita `safe-area` e botão Voltar no Android e proíbe segredos em `VITE_*`. |
-| **[`qa-autopilot`](./skills/qa-autopilot/SKILL.md)** | Roda a esteira real de verificação pré-entrega (adaptada para Windows PowerShell) e investiga bugs na causa raiz. | Ao concluir qualquer tarefa ou investigar um bug. | Aplica a **Regra dos 3 Strikes** (se 2 tentativas falharem, para e reanalisa a arquitetura) e proíbe `try/catch` vazio ou "chutes". |
-| **[`vibe-skill-maintainer`](./skills/vibe-skill-maintainer/SKILL.md)** | Audita mudanças reais em React, Vite, Tailwind, Electron, Capacitor, Motion e registries de UI, propondo atualizações cirúrgicas. | Aviso automático após **30 dias** (`last_updated`) ou quando você pedir *"atualize minhas skills"*. | Monitora todas as **11 skills**, respeita a regra *1-entra, 1-sai* para nunca inchar e só aplica alterações após seu "ok". |
+| Skill | O que faz | Quando entra |
+| :--- | :--- | :--- |
+| **[`super-ui-designer`](./skills/super-ui-designer/SKILL.md)** | Monta um `#playground` com 4–6 direções visuais para você escolher antes da lógica, congela o estilo em `DESIGN.md` e garante os 11 estados reais de tela (vazio, busca sem resultado, carregando, parcial, erro com retry, offline, desfazer, etc.). | App novo, tela nova, redesign, gráficos ou animações. |
+| **[`vibe-architect-guardian`](./skills/vibe-architect-guardian/SKILL.md)** | Alinha um plano curto antes de codar, organiza o código por pastas de funcionalidade (`features/`), limita arquivos a 250 linhas, barra `any` / `@ts-ignore` e cria commits de checkpoint no Git antes de mudanças grandes. | Nova funcionalidade, planejamento ou reorganização de código. |
+| **[`native-bridge-pro`](./skills/native-bridge-pro/SKILL.md)** | Isola chamadas nativas em `src/lib/native.ts`, configura IPC seguro no Electron, trata `safe-area` e botão Voltar no Android (Capacitor 7/8), usa Dexie offline-first com exportação/restauração JSON e impede segredos em `VITE_*`. | Recursos de desktop/Android, banco offline ou empacotamento de release. |
+| **[`qa-autopilot`](./skills/qa-autopilot/SKILL.md)** | Roda `tsc`, lint, `build`, testes e validação visual em desktop (`1440×900`) e celular (`390×844`). Em bugs, exige achar a causa raiz e para para repensar após 2 tentativas falhas. | Fim de qualquer tarefa ou investigação de erro. |
+| **[`vibe-skill-maintainer`](./skills/vibe-skill-maintainer/SKILL.md)** | Revisa mudanças nos pacotes da stack (`React`, `Vite`, `Tailwind`, `Electron`, `Capacitor`, `Motion`, `shadcn`) e propõe atualizações pequenas para manter as 11 skills em dia. | Quando você pede *"atualize minhas skills"* ou após 30 dias da última revisão. |
 
-### 2. Skills Complementares (Ativadas apenas sob demanda)
+### Sob demanda (6 skills)
 
-| Skill | O que faz na prática | Quando entra em ação | Quando fica quieta |
-| :--- | :--- | :--- | :--- |
-| **[`interview-me`](./skills/interview-me/SKILL.md)** | Faz **1 pergunta por vez com um palpite** para descobrir o que você realmente precisa antes de planejar ou desenhar. | Ideia nova ainda aberta, vaga ou com decisões de produto em aberto. | Nunca roda em ajustes simples ou pedidos já específicos. |
-| **[`what-could-break`](./skills/what-could-break/SKILL.md)** | Mapeia o "raio de explosão" fora do arquivo editado (dados salvos, contratos JSON, outros módulos) e prova a segurança rodando código real. | Antes de mexer em código compartilhado, schemas salvos ou múltiplos arquivos interligados. | Nunca roda em edições isoladas ou ajustes cosméticos. |
-| **[`poka-yoke`](./skills/poka-yoke/SKILL.md)** | Blinda áreas críticas usando o sistema de tipos e máquinas de estado para tornar erros impossíveis de compilar. | Fluxos sensíveis: dinheiro, autenticação, permissões, deleção e migrações. | Não complica telas simples de leitura ou UI comum. |
-| **[`tdd`](./skills/tdd/SKILL.md)** | Escreve o teste antes da implementação (*red-green-refactor*) para garantir lógica matemática e regras de negócio blindadas. | Regras de negócio complexas, cálculos financeiros ou correção de bugs críticos. | Nunca roda em ajustes simples ou mudanças visuais. |
-| **[`database-design`](./skills/database-design/SKILL.md)** | Ajuda a escolher banco e ORM (PostgreSQL, Neon, Turso, SQLite, Drizzle, Prisma) e modelar índices e migrações limpas. | Quando o projeto escala além do offline-first (Dexie) para banco SQL ou nuvem. | Fica inativa enquanto o app for puramente local. |
-| **[`api-patterns`](./skills/api-patterns/SKILL.md)** | Define contratos limpos de API (REST/tRPC/GraphQL), paginação, versionamento, rate-limit e formato padrão de erros. | Quando o app passa a ter backend próprio ou integrações externas estruturadas. | Fica inativa em apps sem camada de API customizada. |
+| Skill | O que faz | Quando entra |
+| :--- | :--- | :--- |
+| **[`interview-me`](./skills/interview-me/SKILL.md)** | Faz uma pergunta por vez (já trazendo um palpite para você concordar ou corrigir) até a ideia ficar clara. | Ideia nova ainda vaga ou com decisões abertas. |
+| **[`what-could-break`](./skills/what-could-break/SKILL.md)** | Verifica o que uma mudança pode quebrar fora do arquivo editado (dados antigos, outros módulos, formatos JSON) antes de mexer. | Alterações em código compartilhado ou estruturas já salvas. |
+| **[`poka-yoke`](./skills/poka-yoke/SKILL.md)** | Usa tipos e estados para tornar erros graves impossíveis de compilar, em vez de depender de comentário avisando "não faça isso". | Dinheiro, login/permissões, exclusões e migrações. |
+| **[`tdd`](./skills/tdd/SKILL.md)** | Escreve o teste antes do código para travar o comportamento esperado. | Regras de negócio complexas, cálculos e bugs recorrentes. |
+| **[`database-design`](./skills/database-design/SKILL.md)** | Ajuda a escolher banco e ORM e modelar tabelas, índices e migrações limpas. | Quando o projeto cresce além do armazenamento local para SQL/nuvem. |
+| **[`api-patterns`](./skills/api-patterns/SKILL.md)** | Orienta estilo de API (REST/tRPC/GraphQL), paginação, versionamento, rate-limit e formato de erros. | Quando o app ganha backend próprio ou integrações maiores. |
 
 ---
 
-## Como um App Nasce e Escala Neste Padrão
-
-```text
-1. DESCOBERTA (se aberto)      -> interview-me esclarece objetivo e restrições
-2. EXPLORAÇÃO VISUAL (#playground) -> 4–6 variações (Desktop + Mobile 390px) para você escolher
-3. CONGELAMENTO (Lock Protocol) -> DESIGN.md + src/styles/tokens.css + checkpoint inicial no Git
-4. CONSTRUÇÃO MODULAR          -> src/features/<modulo>/ (*View.tsx + use*.ts + schema.ts)
-5. BLINDAGEM & PROVA           -> checkpoint Git -> edits -> tsc + build + browser/DevTools
-```
-
-Estrutura padrão que o agente mantém nos seus projetos para nada virar bagunça:
+## Como os projetos ficam organizados
 
 ```text
 meu-app/
-├── DESIGN.md                  # Contrato visual congelado (não muda ao codar lógica)
+├── DESIGN.md                  # Visual aprovado (não é alterado ao implementar lógica)
 └── src/
-    ├── styles/tokens.css      # Cores, fontes e raios do arquétipo aprovado
+    ├── styles/tokens.css      # Cores, fontes e espaçamentos do tema escolhido
     ├── lib/
-    │   ├── db.ts              # Dexie offline-first + migrações versionadas
-    │   ├── native.ts          # Ponte única para Electron IPC / Capacitor Android
-    │   └── motion.ts          # Curvas e molas padrão a 60fps
+    │   ├── db.ts              # Banco local (Dexie) com migrações versionadas
+    │   ├── native.ts          # Ponte única para Electron e Capacitor
+    │   └── motion.ts          # Transições padrão
     └── features/<modulo>/
-        ├── <Modulo>View.tsx   # UI pura (sem fetch, IPC ou banco misturado)
-        ├── use<Modulo>.ts     # Lógica, estado e tratamento de erro
-        └── schema.ts          # Validação Zod na fronteira dos dados
+        ├── <Modulo>View.tsx   # Só interface (recebe dados e eventos por props)
+        ├── use<Modulo>.ts     # Estado, regras e chamadas de dados
+        └── schema.ts          # Validação com Zod
 ```
 
 ---
 
-## Prompts Prontos para o Dia a Dia
+## Exemplos do que pedir no chat
 
-Copie e adapte no chat do Antigravity:
-
-- **Começar um aplicativo do zero:**
-  > *"Quero criar um app [Desktop Electron / Android Capacitor] para [descreva sua ideia]. Se faltar alguma decisão importante, me entreviste antes; depois planeje a arquitetura e gere o Playground Visual com 4 variações antes de codar a lógica."*
-- **Adicionar uma funcionalidade sem quebrar o que já existe:**
-  > *"Adicione a função [X] seguindo o DESIGN.md congelado. Crie um checkpoint no Git antes, verifique o impacto no código compartilhado e rode os gates completos ao final."*
-- **Fazer um ajuste rápido de visual ou texto:**
-  > *"Mude o texto do botão [X] para [Y] e aumente o espaçamento desse card. Ajuste direto, sem cerimônia."*
-- **Investigar e corrigir um bug de verdade:**
-  > *"Use o qa-autopilot para encontrar a causa raiz desse erro e prove que foi corrigido sem esconder o problema."*
-- **Revisar e atualizar as skills (todo mês):**
-  > *"Atualize minhas skills"* *(ou *"Rode o vibe-skill-maintainer"*)*
+- **Começar algo do zero:**
+  > *"Quero fazer um app [Desktop Electron / Android] para [sua ideia]. Se faltar alguma coisa importante, me pergunta antes; depois monta um plano curto e gera o Playground Visual com 4 opções antes da lógica."*
+- **Criar uma função nova:**
+  > *"Adiciona [função X] seguindo o DESIGN.md. Salva um checkpoint no Git antes, confere se não quebra nada compartilhado e roda a verificação no final."*
+- **Ajuste rápido:**
+  > *"Troca o texto desse botão para [Y] e dá um pouco mais de espaço entre os cards."*
+- **Corrigir bug:**
+  > *"Usa o qa-autopilot para descobrir a causa raiz desse erro e me mostra o teste/build passando."*
+- **Atualizar as skills:**
+  > *"Atualize minhas skills"*
 
 ---
 
-## Instalação e Atualizações
+## Como instalar
 
-### Instalar no Antigravity (Windows PowerShell)
+No Windows (PowerShell), clone direto na pasta de plugins do Antigravity:
 
 ```powershell
-git clone https://github.com/maluc00/vibe-coding-elite.git "$env:USERPROFILE\.gemini\config\plugins\vibe-coding-elite"
+git clone https://github.com/maluc00/vibe-rails.git "$env:USERPROFILE\.gemini\config\plugins\vibe-rails"
 ```
 
-Depois, abra o Antigravity (ou atualize a lista de Plugins em **Customizations / Plugins**). O plugin já nasce ativado e o Maestro passa a valer automaticamente.
+Depois abra o Antigravity (ou atualize a aba **Customizations / Plugins**). O plugin já vem ligado e o `rules/AGENTS.md` passa a valer automaticamente.
 
-### Enviar atualizações futuras para o GitHub
+Para enviar edições locais se você fizer seu próprio fork:
 
 ```powershell
-git -C "$env:USERPROFILE\.gemini\config\plugins\vibe-coding-elite" add .
-git -C "$env:USERPROFILE\.gemini\config\plugins\vibe-coding-elite" commit -m "chore: atualiza skills"
-git -C "$env:USERPROFILE\.gemini\config\plugins\vibe-coding-elite" push
+git -C "$env:USERPROFILE\.gemini\config\plugins\vibe-rails" add .
+git -C "$env:USERPROFILE\.gemini\config\plugins\vibe-rails" commit -m "chore: atualiza skills"
+git -C "$env:USERPROFILE\.gemini\config\plugins\vibe-rails" push
 ```

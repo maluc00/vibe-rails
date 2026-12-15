@@ -5,7 +5,7 @@ Este runbook garante que a atualização mensal seja rápida (~15–20 minutos c
 ---
 
 ## Passo 1 — Checagem de Idade das Skills
-Verifique o campo `last_updated` (e `review_cycle_days: 30`) nas **11 skills** instaladas em `~/.gemini/config/plugins/vibe-coding-elite/skills/`:
+Verifique o campo `last_updated` (e `review_cycle_days: 30`) nas **11 skills** instaladas em `~/.gemini/config/plugins/vibe-rails/skills/`:
 - `super-ui-designer/SKILL.md`
 - `vibe-architect-guardian/SKILL.md`
 - `native-bridge-pro/SKILL.md`
