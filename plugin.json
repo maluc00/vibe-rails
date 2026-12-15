@@ -1,0 +1,12 @@
+{
+  "name": "vibe-coding-elite",
+  "displayName": "Vibe Coding Elite",
+  "version": "1.0.0",
+  "repository": "https://github.com/maluc00/vibe-coding-elite",
+  "description": "Suite completa de design, arquitetura limpa, Electron/Capacitor offline-first, QA com evidencia real e regras Maestro para vibe coding em React + Vite + Tailwind + TypeScript.",
+  "suggestedPrompts": [
+    "Quero criar um app [Desktop Electron / Android Capacitor] para [ideia]. Comece esclarecendo os requisitos e depois gere o Playground Visual com 4 variacoes antes de codar a logica.",
+    "Adicione a funcao [X] seguindo o DESIGN.md congelado, crie um checkpoint de seguranca antes e rode a verificacao completa ao final.",
+    "Use o qa-autopilot para encontrar a causa raiz deste bug e prove a correcao com testes e build limpo."
+  ]
+}
